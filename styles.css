@@ -206,18 +206,20 @@ section {
 }
 .location img {
   width:100%;
-  height:230px;
+  height:auto;
+  aspect-ratio:5/4;
   object-fit:cover
 }
 .location div {
-  padding:18px 20px
+  padding:12px 18px 14px
 }
 .location h3 {
   font-size:23px;
   margin:0
 }
 .location p {
-  margin-bottom:0
+  margin:5px 0 0;
+  line-height:1.4
 }
 .characters {
   background:#f0e9dd
@@ -722,6 +724,20 @@ section h2 {
   align-self:center;
   margin-top:auto
 }
+@media(min-width:801px) {
+  .locations {
+    grid-template-columns:repeat(6,minmax(0,1fr))
+  }
+  .locations .location {
+    grid-column:span 2
+  }
+  .locations .location:nth-child(n+4) {
+    grid-column:span 3
+  }
+}
+.location>img[src*=newYeatree] {
+  object-position:center 63%
+}
 .locations .location:nth-child(3)>img {
   object-position:center 72%
 }
@@ -743,7 +759,18 @@ section h2 {
   flex:1
 }
 .location h3 {
-  min-height:2.5em
+  line-height:1.15
+}
+.locations .location:nth-child(n+4)>img {
+  aspect-ratio:3/2
+}
+@media(max-width:800px) {
+  .locations .location>img {
+    aspect-ratio:3/2
+  }
+  .locations .location:is(:nth-child(3),:nth-child(4))>img {
+    aspect-ratio:1
+  }
 }
 .tag,.pill {
   display:inline-flex;
@@ -1045,20 +1072,154 @@ main>section>.wrap {
   -webkit-backdrop-filter:blur(12px) saturate(115%)
 }
 .hero {
+  display:grid;
+  align-items:center;
   width:100%;
   height:auto;
   min-height:0;
   margin:0;
   border:0;
   border-radius:0;
-  background:transparent;
+  background:#f6f5ff;
   box-shadow:none
 }
 .hero-picture {
+  display:block;
   width:100%;
   height:auto;
+  min-height:0;
   aspect-ratio:auto;
   object-fit:contain
+}
+.hero-wording {
+  --hero-text-gap:clamp(7px,.8vw,10px)
+}
+@media(min-width:901px) {
+  .hero {
+    aspect-ratio:100 / 44;
+    padding-bottom:24px;
+    box-sizing:content-box;
+    background:url("assets/realPhotos/hero-forest.png") left top / 38% calc(100% - 24px) no-repeat
+  }
+  .hero-picture {
+    position:absolute;
+    left:22%;
+    top:0;
+    width:83.18%;
+    mask-image:linear-gradient(to right,transparent,black 16%)
+  }
+  .hero-wording {
+    position:relative;
+    z-index:3;
+    width:31%;
+    margin-left:2.5%;
+    transform:translateY(6%) scale(1.1)
+  }
+  .hero-details .hero-description {
+    width:85%
+  }
+}
+.hero-wording img {
+  display:block;
+  width:100%;
+  height:auto
+}
+.hero-wording .hero-logo {
+  width:70%;
+  margin:calc(var(--hero-text-gap) / 4) auto 0;
+  clip-path:polygon(0 0,100% 0,100% 84%,34% 84%,34% 100%,0 100%)
+}
+
+.hero-details {
+  position:relative;
+  display:grid;
+  justify-items:center;
+  gap:var(--hero-text-gap);
+  width:100%;
+  margin:var(--hero-text-gap) auto 0;
+  color:#fff;
+  text-align:center;
+  font-size:clamp(16px,1.6vw,20px);
+  font-weight:700;
+  line-height:1.2;
+  text-shadow:0 1px 5px #00133a,0 0 10px #00133a
+}
+.hero-details p {
+  margin:0;
+  color:inherit;
+  font-size:inherit;
+  line-height:inherit
+}
+.hero-details .hero-dates {
+  display:inline-block;
+  padding:.42em .75em;
+  border:2px solid #e9ba56;
+  border-radius:999px;
+  background:#fff2d8;
+  color:#06235a;
+  text-shadow:none
+}
+.hero-ages {
+  display:flex;
+  justify-content:center;
+  gap:.45em
+}
+.hero-ages a {
+  display:grid;
+  place-items:center;
+  box-sizing:border-box;
+  width:2.7em;
+  min-height:1.65em;
+  padding:.1em .45em;
+  border:2px solid #e9ba56;
+  border-radius:999px;
+  background:linear-gradient(#164a99,#001943);
+  color:#fff;
+  font-size:1.3em;
+  line-height:1;
+  font-variant-numeric:lining-nums tabular-nums;
+  text-decoration:none
+}
+.hero-ages a:hover,
+.hero-ages a:focus-visible {
+  background:#2157a5
+}
+.hero-details .hero-description {
+  max-width:32ch;
+  font-size:.92em;
+  text-wrap:balance
+}
+.hero-details .hero-dates {
+  white-space:normal;
+  text-wrap:balance
+}
+.hero-dates time {
+  white-space:nowrap
+}
+@media(max-width:900px) {
+  .hero {
+    grid-template-columns:minmax(0,1fr);
+    gap:14px;
+    padding:16px 0 24px;
+    background:url("assets/realPhotos/hero-forest.png") center top / 100% auto no-repeat,#f6f5ff
+  }
+  .hero-wording {
+    display:contents
+  }
+  .hero-titles {
+    grid-row:1;
+    width:min(65%,280px);
+    justify-self:center
+  }
+  .hero-picture {
+    grid-area:2 / 1;
+    border-radius:0
+  }
+  .hero-details {
+    width:92%;
+    margin:0 auto;
+    font-size:clamp(16px,3.8vw,20px)
+  }
 }
 .hero-controls {
   left:24px;
@@ -1068,7 +1229,58 @@ main>section>.wrap {
   display:none
 }
 main>.welcome-panel>.welcome-intro {
-  padding:0
+  padding:0;
+  border:0;
+  background:linear-gradient(#f4f6ff70,#edf2ff88),
+    #f4f6ff url("assets/realPhotos/hero-forest.png") center bottom / 100% 290% no-repeat
+}
+.welcome-panel .intro h2,
+.welcome-panel .intro p {
+  background:none;
+  color:#062961;
+  -webkit-text-fill-color:currentColor;
+  text-shadow:none;
+  opacity:1
+}
+@media(min-width:901px) {
+  main>.welcome-panel>.welcome-intro {
+    position:relative;
+    --snow-overlap:clamp(17px,2vw,24px);
+    margin-top:calc(-24px - var(--snow-overlap));
+    padding-top:var(--snow-overlap);
+    z-index:2;
+    mask-image:linear-gradient(transparent,black calc(var(--snow-overlap) - 1px))
+  }
+}
+.hero-titles img {
+  filter:drop-shadow(0 1px 2px #00133a) drop-shadow(0 0 3px #00133a)
+}
+.hero-details .hero-programs-label,
+.hero-details .hero-description {
+  color:#062961;
+  text-shadow:0 0 4px white,0 1px 2px white
+}
+@media(max-width:900px) {
+  .hero {
+    padding-bottom:0;
+    row-gap:0
+  }
+  .hero-titles {
+    margin-bottom:14px
+  }
+  .hero-details {
+    width:100%;
+    padding:20px 0 0;
+    background:linear-gradient(#f6f5ff,#f4f6ff);
+    color:#062961;
+    text-shadow:none
+  }
+  .hero-details .hero-description {
+    width:90%
+  }
+  main>.welcome-panel>.welcome-intro {
+    background-image:linear-gradient(#f4f6ff,#f4f6ff88),url("assets/realPhotos/hero-forest.png")
+  }
 }
 .welcome-panel>.welcome-intro>.wrap {
   padding:clamp(24px,4vw,42px);
